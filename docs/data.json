@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T10:56:51Z",
+ "generated_at": "2026-11-30T23:54:28Z",
  "preview": false,
  "exchange": {
   "name": "BloFin demo",
@@ -26,8 +26,8 @@
   "consecutive_losses": 0
  },
  "summary": {
-  "last_run": "2026-11-30T10:56:35Z",
-  "last_bar_close": "2026-11-30T08:00:00Z",
+  "last_run": "2026-11-30T23:54:15Z",
+  "last_bar_close": "2026-11-30T20:00:00Z",
   "equity": 100000.0,
   "realized_pnl": 0.0,
   "day_start_equity": {
@@ -236,6 +236,13 @@
   },
   {
    "t": "2026-11-30T10:56:35Z",
+   "equity": 100000.0,
+   "realized": 0.0,
+   "unrealized": 0,
+   "open": 0
+  },
+  {
+   "t": "2026-11-30T23:54:15Z",
    "equity": 100000.0,
    "realized": 0.0,
    "unrealized": 0,
