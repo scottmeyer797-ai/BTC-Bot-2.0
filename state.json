@@ -16,7 +16,8 @@
     "2026-11-30": 100000.0,
     "2026-12-01": 100000.0,
     "2026-12-02": 100000.0,
-    "2026-12-03": 100000.0
+    "2026-12-03": 100000.0,
+    "2026-12-04": 100000.0
   },
   "equity_history": [
     {
@@ -359,14 +360,25 @@
       "realized": 0.0,
       "time": "2026-12-03T15:33:25Z",
       "unrealized": 0
+    },
+    {
+      "bar_close": "2026-12-04T08:00:00Z",
+      "day_start": 100000.0,
+      "dry_run": false,
+      "equity": 100000.0,
+      "open_risk": 0.0,
+      "open_trades": 0,
+      "realized": 0.0,
+      "time": "2026-12-04T08:51:00Z",
+      "unrealized": 0
     }
   ],
   "failed": false,
   "failed_at": null,
   "failed_reason": null,
-  "last_daily_summary": "2026-12-03",
+  "last_daily_summary": "2026-12-04",
   "last_entry_close_ts": {},
-  "last_processed_bar_close_ts": 1796299200000,
+  "last_processed_bar_close_ts": 1796371200000,
   "mode": "challenge",
   "open_trades": [],
   "realized_pnl": 0.0,
