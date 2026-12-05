@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T00:32:20Z",
+ "generated_at": "2026-12-05T08:43:28Z",
  "preview": false,
  "exchange": {
   "name": "BloFin demo",
@@ -26,8 +26,8 @@
   "consecutive_losses": 0
  },
  "summary": {
-  "last_run": "2026-12-05T00:32:10Z",
-  "last_bar_close": "2026-12-05T00:00:00Z",
+  "last_run": "2026-12-05T08:43:17Z",
+  "last_bar_close": "2026-12-05T08:00:00Z",
   "equity": 100000.0,
   "realized_pnl": 0.0,
   "day_start_equity": {
@@ -290,6 +290,13 @@
   },
   {
    "t": "2026-12-05T00:32:10Z",
+   "equity": 100000.0,
+   "realized": 0.0,
+   "unrealized": 0,
+   "open": 0
+  },
+  {
+   "t": "2026-12-05T08:43:17Z",
    "equity": 100000.0,
    "realized": 0.0,
    "unrealized": 0,
@@ -1085,6 +1092,30 @@
    "mode": "challenge",
    "action": "skipped",
    "reason": "long-only mode (shorts disabled)",
+   "risk_pct": "",
+   "risk_amount": "",
+   "contracts": "",
+   "leverage": "",
+   "note": "volume: binance",
+   "dry_run": "False"
+  },
+  {
+   "run_time": "2026-12-05T08:43:28Z",
+   "bar_close": "2026-12-05T04:00:00Z",
+   "symbol": "LINK",
+   "side": "short",
+   "level": "7.522",
+   "close": "7.4",
+   "atr": "0.3911428571",
+   "stop": "7.717571429",
+   "target": "6.447285714",
+   "stop_pct": "0.04291505792",
+   "vol_z": "2.087700017",
+   "vol_rank": "1",
+   "btc_trend": "-1",
+   "mode": "challenge",
+   "action": "skipped",
+   "reason": "stale: the bot did not run after this bar closed",
    "risk_pct": "",
    "risk_amount": "",
    "contracts": "",

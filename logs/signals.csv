@@ -32,3 +32,4 @@ run_time,bar_close,symbol,side,level,close,atr,stop,target,stop_pct,vol_z,vol_ra
 2026-12-05T00:32:20Z,2026-12-05T00:00:00Z,LINK,short,7.883,7.557,0.3707142857,8.068357143,6.022928571,0.06766668557,5.622255991,1,-1,challenge,skipped,long-only mode (shorts disabled),,,,,volume: binance,False
 2026-12-05T00:32:20Z,2026-12-05T00:00:00Z,SOL,short,60.06,57.6,3.486428571,61.80321429,44.99035714,0.07297247024,5.361281803,1,-1,challenge,skipped,long-only mode (shorts disabled),,,,,volume: binance,False
 2026-12-05T00:32:20Z,2026-12-05T00:00:00Z,AVAX,short,5.559,5.436,0.2878571429,5.702928571,4.635214286,0.04910385788,5.01648779,0.679,-1,challenge,skipped,long-only mode (shorts disabled),,,,,volume: binance,False
+2026-12-05T08:43:28Z,2026-12-05T04:00:00Z,LINK,short,7.522,7.4,0.3911428571,7.717571429,6.447285714,0.04291505792,2.087700017,1,-1,challenge,skipped,stale: the bot did not run after this bar closed,,,,,volume: binance,False
