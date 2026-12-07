@@ -52,6 +52,12 @@ STOP_ATR = 0.5
 MIN_STOP_PCT = 0.003
 MAX_STOP_PCT = 0.10
 COOLDOWN_BARS = 6
+# Late signals: GitHub often starts the hourly run hours late, so a run can find a signal on a bar that closed
+# before the newest one. It is still traded if it closed at most MAX_LATE_BARS bars before the newest closed bar,
+# the price is still on the right side of the stop, and it has not run more than LATE_MAX_CHASE_R x R past the
+# signal close. The trade is then sized and its target set from the current price (stop unchanged).
+MAX_LATE_BARS = 3
+LATE_MAX_CHASE_R = 0.5
 TIME_EXIT_BARS = 60
 LOSS_STREAK_HALVE = 3
 MAX_LEVERAGE = 5

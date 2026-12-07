@@ -250,17 +250,59 @@ def test_funded_mode_requires_btc_trend(env):
     assert "BTC trend" in signals(cfg)[0]["reason"]
 
 
-def test_missed_bar_signal_is_logged_as_stale(env):
+def test_signal_one_bar_late_is_still_traded(env):
     w = World(END)
     ex = FakeExchange(w)
     cfg = env()
     run(cfg, ex, w)       # processes bar END, no signal
     w.advance(1)
     w.set_breakout()      # breakout on bar END+1 ...
-    w.advance(1)          # ... but the bot only runs after END+2
+    w.advance(1)          # ... but the bot only runs after END+2; price still at the signal close
+    run(cfg, ex, w)
+    s = signals(cfg)
+    assert s[-1]["action"] == "taken"
+    assert "market_entry" in [c[0] for c in ex.calls]
+
+
+def test_signal_too_many_bars_late_is_stale(env):
+    w = World(END)
+    ex = FakeExchange(w)
+    cfg = env()
+    run(cfg, ex, w)
+    w.advance(1)
+    w.set_breakout()
+    w.advance(4)          # 4 bars late > MAX_LATE_BARS
     run(cfg, ex, w)
     s = signals(cfg)
     assert s[-1]["action"] == "skipped" and s[-1]["reason"].startswith("stale")
+    assert "market_entry" not in [c[0] for c in ex.calls]
+
+
+def test_late_signal_not_chased_after_price_ran(env):
+    w = World(END)
+    ex = FakeExchange(w)
+    cfg = env()
+    run(cfg, ex, w)
+    w.advance(1)
+    w.set_breakout()
+    w.advance(1, {"SOL-USDT": 125.0})   # far more than 0.5R above the 112 signal close
+    run(cfg, ex, w)
+    s = signals(cfg)
+    assert s[-1]["action"] == "skipped" and "ran more than" in s[-1]["reason"]
+    assert "market_entry" not in [c[0] for c in ex.calls]
+
+
+def test_late_signal_skipped_when_price_back_through_stop(env):
+    w = World(END)
+    ex = FakeExchange(w)
+    cfg = env()
+    run(cfg, ex, w)
+    w.advance(1)
+    w.set_breakout()
+    w.advance(1, {"SOL-USDT": 100.0})   # back below the stop (level 110 - 0.5 ATR)
+    run(cfg, ex, w)
+    s = signals(cfg)
+    assert s[-1]["action"] == "skipped" and "past the stop" in s[-1]["reason"]
     assert "market_entry" not in [c[0] for c in ex.calls]
 
 

@@ -11,12 +11,14 @@ import logging
 import sys
 import time
 import traceback
+from dataclasses import replace
 from datetime import datetime, timezone
 from decimal import Decimal
 
 from .alerts import Alerter
 from .binance_volume import apply_volume, cached_fetch
-from .config import BAR_MS, HISTORY_BARS, QUOTE, TIME_EXIT_BARS, UNIVERSE, Config, load_config
+from .config import BAR_MS, HISTORY_BARS, LATE_MAX_CHASE_R, MAX_LATE_BARS, QUOTE, TIME_EXIT_BARS, UNIVERSE, Config, \
+    load_config
 from .data import load_candles
 from .exchange import BlofinDemo
 from .indicators import DAY_MS, add_indicators, btc_trend_at, btc_trend_by_day, daily_candles, day_floor, \
@@ -349,11 +351,32 @@ class Bot:
                 n_found += 1
                 trend = btc_trend_at(self.trend_by_day, close_ts)
                 if close_ts != self.latest_close:
-                    self.log_signal(sig, trend, "skipped", "stale: the bot did not run after this bar closed")
-                    continue
+                    late = self.late_signal(sig, inst_id)
+                    if isinstance(late, str):
+                        self.log_signal(sig, trend, "skipped", late)
+                        continue
+                    self.say(f"late signal {sym} {sig.side} on bar closing {ms_to_iso(close_ts)}: "
+                             f"re-priced from {sig.close:.6g} to {late.close:.6g}")
+                    sig = late
                 self.consider(sig, inst_id, trend, balance)
         if n_found == 0:
             self.say(f"no signals on bar closing {ms_to_iso(self.latest_close)}")
+
+    def late_signal(self, sig, inst_id: str):
+        """A signal from a bar before the newest one: the re-priced signal if it is still tradable, else a reason."""
+        age = (self.latest_close - sig.bar_close_ts) // BAR_MS
+        if age > MAX_LATE_BARS:
+            return f"stale: the bot did not run within {MAX_LATE_BARS} bars after this bar closed ({age} bars late)"
+        px = self.prices.get(inst_id)
+        if px is None:
+            return "stale: no current price for a late entry"
+        d = 1 if sig.side == "long" else -1
+        r = abs(sig.close - sig.stop)
+        if (px - sig.stop) * d <= 0:
+            return f"stale ({age} bars late): price {px:.6g} is past the stop {sig.stop:.6g}"
+        if (px - sig.close) * d > LATE_MAX_CHASE_R * r:
+            return f"stale ({age} bars late): price {px:.6g} ran more than {LATE_MAX_CHASE_R}R past the signal close"
+        return replace(sig, close=float(px), stop_pct=abs(px - sig.stop) / px)
 
     def log_signal(self, sig, trend, action, reason, size=None, risk_pct=None, note=None):
         target = sig.target(self.cfg.mode.target_r)

@@ -111,7 +111,10 @@ python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
 - **Schedule**: `.github/workflows/bot.yml` runs the bot every hour at :02 UTC. Each new 4h bar is evaluated once
   (by the first run after it closes); the other runs only manage open trades. Hourly runs matter because GitHub
   often starts scheduled runs hours late or skips them: on 4h-only schedules that made the bot miss signals. GitHub may start scheduled runs several minutes late; that's fine because the bot always evaluates the
-  last *closed* bar. If a whole bar is missed, its signals are logged as `stale` and not traded.
+  last *closed* bar. If a run comes late and finds a signal on an earlier bar, it still trades it when that bar
+  closed at most 3 bars (12h) before the newest one, the price is still above the stop (below for shorts) and has
+  not run more than 0.5R past the signal close; size and target are then set from the current price. Otherwise the
+  signal is logged as `stale` and not traded (`bot/config.py`: `MAX_LATE_BARS`, `LATE_MAX_CHASE_R`).
 - **Self-test of orders and TP/SL** (Actions → bot → Run workflow → tick "Self-test"): opens the minimum
   BTC-USDT size (0.0001 BTC) on demo with stop and target attached, checks BloFin lists them, deletes them and
   checks the bot re-places them, then closes the position. The result is saved to `selftest/last.md` on the
